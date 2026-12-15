@@ -38,7 +38,7 @@ namespace TFModFortRiseGameModeRespawn
           0, PlayerHandicap.MaxImmunityHandicap);
     }
 
-    public int lifeNumber { get; set; } = 3;
+    public int lifeNumber { get; set; } = PlayerHandicap.DefaultLives;
     public int respawnImmunitySeconds { get; set; } = 2;
   }
 }

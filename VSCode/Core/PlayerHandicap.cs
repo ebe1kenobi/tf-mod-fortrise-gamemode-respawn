@@ -11,12 +11,16 @@ namespace TFModFortRiseGameModeRespawn
   public static class PlayerHandicap
   {
     public const int MaxImmunityHandicap = 10; 
-    //public const int MaxLivesHandicap = 1000000000;  //todo train
-    public const int MaxLivesHandicap = 10;  //todo train
+    // 3 vies par defaut, comme avant l'entrainement IA. Le plafond reste a 100 000 :
+    // l'entrainement RLEnv enchaine les morts dans une seule manche et regle les vies
+    // tres haut dans les options. Au-dela de 8 vies, LivesHUD ecrit le nombre au lieu
+    // de la barre.
+    public const int MaxLivesHandicap = 100000;
+    public const int DefaultLives = 3;
 
     private static int ImmunityHandicap = 0;
-    private static readonly int[] LivesHandicap = { 1, 1, 1, 1, 1, 1, 1, 1 }; //todo train
-    //private static readonly int[] LivesHandicap = { MaxLivesHandicap, MaxLivesHandicap, MaxLivesHandicap, MaxLivesHandicap, MaxLivesHandicap, MaxLivesHandicap, MaxLivesHandicap, MaxLivesHandicap };  //todo train
+    private static readonly int[] LivesHandicap =
+        { DefaultLives, DefaultLives, DefaultLives, DefaultLives, DefaultLives, DefaultLives, DefaultLives, DefaultLives };
 
     public static int GetImmunityHandicap()
     {
